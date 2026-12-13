@@ -1,4 +1,4 @@
-requires 'DBI';
+requires 'DBI', '1.656';
 requires 'SQL::Translator';
 requires 'Scalar::Util';
 requires 'Text::MicroTemplate';
