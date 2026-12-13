@@ -2,6 +2,9 @@ Revision history for Perl extension SQL-Translator-Producer-DBIxSchemaDSL
 
 {{$NEXT}}
 
+    - Require DBI 1.656 or later, which fixes all known security advisories for DBI
+    - Fix tests for SQL::Translator 1.64 or later, which adds auto_increment_type to SQLite fields (#1)
+
 0.04 2016-02-03T07:25:45Z
 
     - DO NOT USE `is_unique` attribute for column when the index name is changed.
