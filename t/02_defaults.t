@@ -3,6 +3,9 @@ use Test::More 0.98;
 
 use SQL::Translator;
 use File::Spec;
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TestUtil qw/expected_for/;
 
 sub do_test_unsigned {
     my $type = shift;
@@ -18,7 +21,7 @@ sub do_test_unsigned {
 
     $t->producer('DBIxSchemaDSL', { default_unsigned => 1 });
     my $result = $t->translate or die $t->error;
-    is $result, <<'EOD', $type;
+    is $result, expected_for($type, <<'EOD'), $type;
 use strict;
 use warnings;
 
@@ -61,7 +64,7 @@ sub do_test_not_null {
 
     $t->producer('DBIxSchemaDSL', { default_not_null => 1 });
     my $result = $t->translate or die $t->error;
-    is $result, <<'EOD', $type;
+    is $result, expected_for($type, <<'EOD'), $type;
 use strict;
 use warnings;
 
@@ -104,7 +107,7 @@ sub do_test_both {
 
     $t->producer('DBIxSchemaDSL', { default_not_null => 1, default_unsigned => 1, });
     my $result = $t->translate or die $t->error;
-    is $result, <<'EOD', $type;
+    is $result, expected_for($type, <<'EOD'), $type;
 use strict;
 use warnings;
 
