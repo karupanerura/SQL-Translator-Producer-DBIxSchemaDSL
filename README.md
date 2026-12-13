@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/karupanerura/SQL-Translator-Producer-DBIxSchemaDSL.svg?branch=master)](https://travis-ci.org/karupanerura/SQL-Translator-Producer-DBIxSchemaDSL)
+[![Actions Status](https://github.com/karupanerura/SQL-Translator-Producer-DBIxSchemaDSL/actions/workflows/test.yml/badge.svg)](https://github.com/karupanerura/SQL-Translator-Producer-DBIxSchemaDSL/actions)
 # NAME
 
 SQL::Translator::Producer::DBIxSchemaDSL - DBIX::Schema::DSL specific producer for SQL::Translator
