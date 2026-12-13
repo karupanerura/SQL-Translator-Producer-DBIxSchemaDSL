@@ -3,6 +3,9 @@ use Test::More 0.98;
 
 use SQL::Translator;
 use File::Spec;
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use TestUtil qw/expected_for/;
 use DBI qw/:sql_types/;
 
 sub do_test {
@@ -19,7 +22,7 @@ sub do_test {
 
     $t->producer('DBIxSchemaDSL', { typemap => { SQL_INTEGER() => 'tinyint' } });
     my $result = $t->translate or die $t->error;
-    is $result, <<'EOD', $type;
+    is $result, expected_for($type, <<'EOD'), $type;
 use strict;
 use warnings;
 
